@@ -1,0 +1,326 @@
+{
+  "module": "syntax",
+  "classifier": "xgboost",
+  "signature": "e9a3e9ba2c72d203",
+  "features": [
+    "syll__media_silabas_por_sentenca",
+    "syll__media_silabas_por_palavra",
+    "pos__ADJ",
+    "pos__ADP",
+    "pos__ADV",
+    "pos__AUX",
+    "pos__CCONJ",
+    "pos__DET",
+    "pos__INTJ",
+    "pos__NOUN",
+    "pos__NUM",
+    "pos__PART",
+    "pos__PRON",
+    "pos__PROPN",
+    "pos__PUNCT",
+    "pos__SCONJ",
+    "pos__SYM",
+    "pos__VERB",
+    "pos__X",
+    "psr__rules_per_sentence",
+    "sage__voce_quiser",
+    "sage__com_gente",
+    "sage__org_entre",
+    "sage__quiser_sugerir",
+    "sage__gente_pelo",
+    "sage__site_facebook",
+    "sage__ao_boatos",
+    "sage__ps_esse",
+    "sage__fontes_anonimas",
+    "sage__reviravolta_surpreendente",
+    "sage__fontes_internas",
+    "sage__fontes_nao",
+    "sage__revelacao_bombastica",
+    "sage__esse_artigo",
+    "sage__telefone_61",
+    "sage__debates_acalorados",
+    "sage__fontes_exclusivas",
+    "sage__artigo_uma",
+    "sage__tema_ao",
+    "sage__video_viral",
+    "sage__sugerir_um",
+    "sage__que_promete",
+    "sage__destacando_que",
+    "sage__apesar_das",
+    "sage__novas_evidencias",
+    "sage__com_muitos",
+    "sage__uma_conspiracao",
+    "sage__tem_gerado",
+    "sage__uma_sugestao",
+    "sage__um_tema",
+    "sage__expectativa_que",
+    "sage__ou_seja",
+    "sage__revelam_que",
+    "sage__novas_revelacoes",
+    "sage__nao_oficiais",
+    "sage__boatos_org",
+    "sage__leia_tambem",
+    "sage__diz_que",
+    "sage__documentos_secretos",
+    "sage__agora_enfrenta",
+    "sage__uma_reviravolta",
+    "sage__entrevista_bombastica",
+    "sage__especialistas_afirmam",
+    "sage__no_telefone",
+    "sage__segundo_fontes",
+    "sage__sugestao_de",
+    "sage__bit_ly",
+    "sage__especialistas_alertam",
+    "sage__whatsapp_no",
+    "sage__entre_em",
+    "sage__um_escandalo",
+    "sage__tem_que",
+    "sage__fique_atento",
+    "sage__se_voce",
+    "sage__alegacoes_de",
+    "sage__em_contato",
+    "sage__pelo_site"
+  ],
+  "n_features": 77,
+  "training": {
+    "classifier": "xgboost",
+    "documents": 8624,
+    "pairs": 4312,
+    "features": 77,
+    "best_params": {
+      "clf__learning_rate": 0.3,
+      "clf__max_depth": 3,
+      "clf__n_estimators": 200,
+      "clf__subsample": 1.0
+    },
+    "train_cv_score": 0.9533862603120946,
+    "cv_folds": 5
+  },
+  "seed": 42,
+  "prior_test": {
+    "detection_rate": 0.963855421686747,
+    "false_positive_rate": 0.05375347544022243,
+    "f1_weighted": 0.9550474884803364,
+    "f1_machine": 0.9554432705558108,
+    "errors": 97,
+    "documents": 2158,
+    "confusion_matrix": [
+      [
+        1021,
+        58
+      ],
+      [
+        39,
+        1040
+      ]
+    ]
+  },
+  "generators": {
+    "anthropic/claude-sonnet-4-5-20250929": {
+      "texts": 20,
+      "flagged": 20,
+      "detection_rate": 1.0,
+      "wilson_95": [
+        0.8388748419471808,
+        1.0
+      ]
+    },
+    "ollama/llama3.1:8b (rodada2)": {
+      "texts": 20,
+      "flagged": 6,
+      "detection_rate": 0.3,
+      "wilson_95": [
+        0.14547724486760433,
+        0.5189728183535234
+      ]
+    },
+    "ollama/qwen3:32b": {
+      "texts": 20,
+      "flagged": 20,
+      "detection_rate": 1.0,
+      "wilson_95": [
+        0.8388748419471808,
+        1.0
+      ]
+    },
+    "openai/gpt-4.1-mini-2025-04-14": {
+      "texts": 20,
+      "flagged": 18,
+      "detection_rate": 0.9,
+      "wilson_95": [
+        0.6989663547715128,
+        0.9721335187862319
+      ]
+    }
+  },
+  "across_seeds": {
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "prior_test": {
+      "detection_rate": {
+        "mean": 0.9638554216867469,
+        "std": 1.2412670766236366e-16
+      },
+      "false_positive_rate": {
+        "mean": 0.05375347544022243,
+        "std": 0.0
+      },
+      "f1_weighted": {
+        "mean": 0.9550474884803364,
+        "std": 0.0
+      },
+      "f1_machine": {
+        "mean": 0.9554432705558108,
+        "std": 0.0
+      },
+      "errors": {
+        "mean": 97.0,
+        "std": 0.0
+      }
+    },
+    "generators": {
+      "anthropic/claude-sonnet-4-5-20250929": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "ollama/llama3.1:8b (rodada2)": {
+        "mean": 0.3,
+        "std": 0.0
+      },
+      "ollama/qwen3:32b": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "openai/gpt-4.1-mini-2025-04-14": {
+        "mean": 0.9,
+        "std": 0.0
+      }
+    }
+  },
+  "feature_importance": [
+    [
+      "syll__media_silabas_por_palavra",
+      0.27355700731277466
+    ],
+    [
+      "pos__ADJ",
+      0.06773989647626877
+    ],
+    [
+      "pos__PROPN",
+      0.059960417449474335
+    ],
+    [
+      "sage__diz_que",
+      0.042502645403146744
+    ],
+    [
+      "sage__segundo_fontes",
+      0.03347558155655861
+    ],
+    [
+      "psr__rules_per_sentence",
+      0.02905849926173687
+    ],
+    [
+      "sage__fontes_anonimas",
+      0.02409873716533184
+    ],
+    [
+      "sage__que_promete",
+      0.022599147632718086
+    ],
+    [
+      "pos__SCONJ",
+      0.021477507427334785
+    ],
+    [
+      "sage__com_muitos",
+      0.020743070170283318
+    ],
+    [
+      "sage__destacando_que",
+      0.01710476353764534
+    ],
+    [
+      "sage__ou_seja",
+      0.017021819949150085
+    ],
+    [
+      "sage__uma_reviravolta",
+      0.016537994146347046
+    ],
+    [
+      "pos__PUNCT",
+      0.016476405784487724
+    ],
+    [
+      "sage__apesar_das",
+      0.016354462131857872
+    ],
+    [
+      "pos__NOUN",
+      0.01624213345348835
+    ],
+    [
+      "sage__uma_conspiracao",
+      0.015920553356409073
+    ],
+    [
+      "pos__SYM",
+      0.014988241717219353
+    ],
+    [
+      "sage__revelacao_bombastica",
+      0.014624200761318207
+    ],
+    [
+      "sage__com_gente",
+      0.014106705784797668
+    ]
+  ],
+  "coverage": {
+    "anthropic/claude-sonnet-4-5-20250929": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "ollama/llama3.1:8b (rodada2)": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "ollama/qwen3:32b": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "openai/gpt-4.1-mini-2025-04-14": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    }
+  },
+  "built_at": "2026-12-16T11:57:41-03:00"
+}

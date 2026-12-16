@@ -1,0 +1,171 @@
+{
+  "module": "parser_stats",
+  "classifier": "mlp",
+  "signature": "07cdcf4d0a293ba2",
+  "features": [
+    "psr__rules_per_sentence"
+  ],
+  "n_features": 1,
+  "training": {
+    "classifier": "mlp",
+    "documents": 8624,
+    "pairs": 4312,
+    "features": 1,
+    "best_params": {
+      "clf__activation": "tanh",
+      "clf__alpha": 0.01,
+      "clf__hidden_layer_sizes": [
+        128,
+        64
+      ]
+    },
+    "train_cv_score": 0.716495824824375,
+    "cv_folds": 5
+  },
+  "seed": 42,
+  "prior_test": {
+    "detection_rate": 0.8415199258572753,
+    "false_positive_rate": 0.376274328081557,
+    "f1_weighted": 0.7294140323907983,
+    "f1_machine": 0.7588800668616799,
+    "errors": 577,
+    "documents": 2158,
+    "confusion_matrix": [
+      [
+        673,
+        406
+      ],
+      [
+        171,
+        908
+      ]
+    ]
+  },
+  "generators": {
+    "anthropic/claude-sonnet-4-5-20250929": {
+      "texts": 20,
+      "flagged": 13,
+      "detection_rate": 0.65,
+      "wilson_95": [
+        0.4328542766852363,
+        0.8188081758989179
+      ]
+    },
+    "ollama/llama3.1:8b (rodada2)": {
+      "texts": 20,
+      "flagged": 18,
+      "detection_rate": 0.9,
+      "wilson_95": [
+        0.6989663547715128,
+        0.9721335187862319
+      ]
+    },
+    "ollama/qwen3:32b": {
+      "texts": 20,
+      "flagged": 14,
+      "detection_rate": 0.7,
+      "wilson_95": [
+        0.4810271816464766,
+        0.8545227551323957
+      ]
+    },
+    "openai/gpt-4.1-mini-2025-04-14": {
+      "texts": 20,
+      "flagged": 10,
+      "detection_rate": 0.5,
+      "wilson_95": [
+        0.2992980081982124,
+        0.7007019918017876
+      ]
+    }
+  },
+  "across_seeds": {
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "prior_test": {
+      "detection_rate": {
+        "mean": 0.8278035217794255,
+        "std": 0.028545851724349494
+      },
+      "false_positive_rate": {
+        "mean": 0.37015755329008343,
+        "std": 0.017444725156556047
+      },
+      "f1_weighted": {
+        "mean": 0.7260391351111799,
+        "std": 0.004737503832633897
+      },
+      "f1_machine": {
+        "mean": 0.7530752294505337,
+        "std": 0.010405160054362794
+      },
+      "errors": {
+        "mean": 585.2,
+        "std": 12.577758146824099
+      }
+    },
+    "generators": {
+      "anthropic/claude-sonnet-4-5-20250929": {
+        "mean": 0.6100000000000001,
+        "std": 0.0547722557505166
+      },
+      "ollama/llama3.1:8b (rodada2)": {
+        "mean": 0.8800000000000001,
+        "std": 0.02738612787525833
+      },
+      "ollama/qwen3:32b": {
+        "mean": 0.6900000000000001,
+        "std": 0.0651920240520265
+      },
+      "openai/gpt-4.1-mini-2025-04-14": {
+        "mean": 0.55,
+        "std": 0.08660254037844385
+      }
+    }
+  },
+  "feature_importance": null,
+  "coverage": {
+    "anthropic/claude-sonnet-4-5-20250929": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "ollama/llama3.1:8b (rodada2)": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "ollama/qwen3:32b": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "openai/gpt-4.1-mini-2025-04-14": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    }
+  },
+  "built_at": "2026-12-16T07:45:37-03:00"
+}

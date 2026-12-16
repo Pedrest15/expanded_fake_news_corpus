@@ -1,0 +1,180 @@
+{
+  "module": "liwc",
+  "classifier": "svm",
+  "signature": "433cb987c88a56a3",
+  "features": [
+    "liwc__i (I)",
+    "liwc__we (We)",
+    "liwc__you (You)",
+    "liwc__shehe (SheHe)",
+    "liwc__they (They)",
+    "liwc__ipron (Impersonal Pronouns)",
+    "liwc__article (Articles)",
+    "liwc__prep (Prepositions)",
+    "liwc__auxverb (Auxiliary Verbs)",
+    "liwc__adverb (Adverbs)",
+    "liwc__conj (Conjunctions)",
+    "liwc__negate (Negations)",
+    "liwc__verb (Verbs)",
+    "liwc__adj (Adjectives)",
+    "liwc__compare (Comparisons)",
+    "liwc__interrog (Interrogatives)",
+    "liwc__number (Numbers)",
+    "liwc__quant (Quantifiers)",
+    "liwc__posemo (Positive Emotions)",
+    "liwc__anx (Anx)",
+    "liwc__anger (Anger)",
+    "liwc__sad (Sad)",
+    "liwc__family (Family)",
+    "liwc__friend (Friends)",
+    "liwc__female (Female)",
+    "liwc__male (Male)",
+    "liwc__insight (Insight)",
+    "liwc__cause (Causal)",
+    "liwc__discrep (Discrepancies)",
+    "liwc__tentat (Tentative)",
+    "liwc__certain (Certainty)",
+    "liwc__differ (Differentiation)",
+    "liwc__see (See)",
+    "liwc__hear (Hear)",
+    "liwc__feel (Feel)",
+    "liwc__body (Body)",
+    "liwc__health (Health)",
+    "liwc__sexual (Sexual)",
+    "liwc__ingest (Ingest)",
+    "liwc__affiliation (Affiliation)",
+    "liwc__achieve (Achievement)",
+    "liwc__power (Power)",
+    "liwc__reward (Reward)",
+    "liwc__risk (Risk)",
+    "liwc__focuspast (Past Focus)",
+    "liwc__focuspresent (Present Focus)",
+    "liwc__focusfuture (Future Focus)",
+    "liwc__motion (Motion)",
+    "liwc__space (Space)",
+    "liwc__time (Time)",
+    "liwc__work (Work)",
+    "liwc__leisure (Leisure)",
+    "liwc__home (Home)",
+    "liwc__money (Money)",
+    "liwc__relig (Religion)",
+    "liwc__death (Death)",
+    "liwc__swear (Swear)",
+    "liwc__netspeak (Netspeak)",
+    "liwc__assent (Assent)",
+    "liwc__nonflu (Nonfluencies)",
+    "liwc__filler (Filler Words)"
+  ],
+  "n_features": 61,
+  "training": {
+    "classifier": "svm",
+    "documents": 8624,
+    "pairs": 4312,
+    "features": 61,
+    "best_params": {
+      "clf__C": 10.0,
+      "clf__gamma": "scale",
+      "clf__kernel": "rbf"
+    },
+    "train_cv_score": 0.9420175156183259,
+    "cv_folds": 5
+  },
+  "seed": 42,
+  "prior_test": {
+    "detection_rate": 0.9304911955514366,
+    "false_positive_rate": 0.060240963855421686,
+    "f1_weighted": 0.9351237227456074,
+    "f1_machine": 0.9348230912476723,
+    "errors": 140,
+    "documents": 2158,
+    "confusion_matrix": [
+      [
+        1014,
+        65
+      ],
+      [
+        75,
+        1004
+      ]
+    ]
+  },
+  "generators": {
+    "anthropic/claude-sonnet-4-5-20250929": {
+      "texts": 20,
+      "flagged": 19,
+      "detection_rate": 0.95,
+      "wilson_95": [
+        0.763868806553258,
+        0.9911185511992047
+      ]
+    },
+    "ollama/llama3.1:8b (rodada2)": {
+      "texts": 20,
+      "flagged": 6,
+      "detection_rate": 0.3,
+      "wilson_95": [
+        0.14547724486760433,
+        0.5189728183535234
+      ]
+    },
+    "ollama/qwen3:32b": {
+      "texts": 20,
+      "flagged": 17,
+      "detection_rate": 0.85,
+      "wilson_95": [
+        0.6395811352592431,
+        0.9476312541037835
+      ]
+    },
+    "openai/gpt-4.1-mini-2025-04-14": {
+      "texts": 20,
+      "flagged": 20,
+      "detection_rate": 1.0,
+      "wilson_95": [
+        0.8388748419471808,
+        1.0
+      ]
+    }
+  },
+  "across_seeds": null,
+  "feature_importance": null,
+  "coverage": {
+    "anthropic/claude-sonnet-4-5-20250929": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "ollama/llama3.1:8b (rodada2)": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "ollama/qwen3:32b": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "openai/gpt-4.1-mini-2025-04-14": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    }
+  },
+  "built_at": "2026-12-16T03:23:52-03:00"
+}

@@ -1,0 +1,125 @@
+{
+  "module": "parser_stats",
+  "classifier": "logistic_regression",
+  "signature": "07cdcf4d0a293ba2",
+  "features": [
+    "psr__rules_per_sentence"
+  ],
+  "n_features": 1,
+  "training": {
+    "classifier": "logistic_regression",
+    "documents": 8624,
+    "pairs": 4312,
+    "features": 1,
+    "best_params": {
+      "clf__C": 0.1,
+      "clf__l1_ratio": 0.0,
+      "clf__solver": "saga"
+    },
+    "train_cv_score": 0.6396486125649684,
+    "cv_folds": 5
+  },
+  "seed": 42,
+  "prior_test": {
+    "detection_rate": 0.6042632066728453,
+    "false_positive_rate": 0.3215940685820204,
+    "f1_weighted": 0.6408409818680058,
+    "f1_machine": 0.6275264677574591,
+    "errors": 774,
+    "documents": 2158,
+    "confusion_matrix": [
+      [
+        732,
+        347
+      ],
+      [
+        427,
+        652
+      ]
+    ]
+  },
+  "generators": {
+    "anthropic/claude-sonnet-4-5-20250929": {
+      "texts": 20,
+      "flagged": 7,
+      "detection_rate": 0.35,
+      "wilson_95": [
+        0.1811918241010821,
+        0.5671457233147637
+      ]
+    },
+    "ollama/llama3.1:8b (rodada2)": {
+      "texts": 20,
+      "flagged": 15,
+      "detection_rate": 0.75,
+      "wilson_95": [
+        0.5312991223812561,
+        0.8881382985923344
+      ]
+    },
+    "ollama/qwen3:32b": {
+      "texts": 20,
+      "flagged": 13,
+      "detection_rate": 0.65,
+      "wilson_95": [
+        0.4328542766852363,
+        0.8188081758989179
+      ]
+    },
+    "openai/gpt-4.1-mini-2025-04-14": {
+      "texts": 20,
+      "flagged": 19,
+      "detection_rate": 0.95,
+      "wilson_95": [
+        0.763868806553258,
+        0.9911185511992047
+      ]
+    }
+  },
+  "across_seeds": null,
+  "feature_importance": [
+    [
+      "psr__rules_per_sentence",
+      0.262467010417167
+    ]
+  ],
+  "coverage": {
+    "anthropic/claude-sonnet-4-5-20250929": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "ollama/llama3.1:8b (rodada2)": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "ollama/qwen3:32b": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "openai/gpt-4.1-mini-2025-04-14": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    }
+  },
+  "built_at": "2026-12-16T07:44:02-03:00"
+}

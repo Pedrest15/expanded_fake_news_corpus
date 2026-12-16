@@ -1,0 +1,277 @@
+{
+  "module": "syntax",
+  "classifier": "logistic_regression",
+  "signature": "e9a3e9ba2c72d203",
+  "features": [
+    "syll__media_silabas_por_sentenca",
+    "syll__media_silabas_por_palavra",
+    "pos__ADJ",
+    "pos__ADP",
+    "pos__ADV",
+    "pos__AUX",
+    "pos__CCONJ",
+    "pos__DET",
+    "pos__INTJ",
+    "pos__NOUN",
+    "pos__NUM",
+    "pos__PART",
+    "pos__PRON",
+    "pos__PROPN",
+    "pos__PUNCT",
+    "pos__SCONJ",
+    "pos__SYM",
+    "pos__VERB",
+    "pos__X",
+    "psr__rules_per_sentence",
+    "sage__voce_quiser",
+    "sage__com_gente",
+    "sage__org_entre",
+    "sage__quiser_sugerir",
+    "sage__gente_pelo",
+    "sage__site_facebook",
+    "sage__ao_boatos",
+    "sage__ps_esse",
+    "sage__fontes_anonimas",
+    "sage__reviravolta_surpreendente",
+    "sage__fontes_internas",
+    "sage__fontes_nao",
+    "sage__revelacao_bombastica",
+    "sage__esse_artigo",
+    "sage__telefone_61",
+    "sage__debates_acalorados",
+    "sage__fontes_exclusivas",
+    "sage__artigo_uma",
+    "sage__tema_ao",
+    "sage__video_viral",
+    "sage__sugerir_um",
+    "sage__que_promete",
+    "sage__destacando_que",
+    "sage__apesar_das",
+    "sage__novas_evidencias",
+    "sage__com_muitos",
+    "sage__uma_conspiracao",
+    "sage__tem_gerado",
+    "sage__uma_sugestao",
+    "sage__um_tema",
+    "sage__expectativa_que",
+    "sage__ou_seja",
+    "sage__revelam_que",
+    "sage__novas_revelacoes",
+    "sage__nao_oficiais",
+    "sage__boatos_org",
+    "sage__leia_tambem",
+    "sage__diz_que",
+    "sage__documentos_secretos",
+    "sage__agora_enfrenta",
+    "sage__uma_reviravolta",
+    "sage__entrevista_bombastica",
+    "sage__especialistas_afirmam",
+    "sage__no_telefone",
+    "sage__segundo_fontes",
+    "sage__sugestao_de",
+    "sage__bit_ly",
+    "sage__especialistas_alertam",
+    "sage__whatsapp_no",
+    "sage__entre_em",
+    "sage__um_escandalo",
+    "sage__tem_que",
+    "sage__fique_atento",
+    "sage__se_voce",
+    "sage__alegacoes_de",
+    "sage__em_contato",
+    "sage__pelo_site"
+  ],
+  "n_features": 77,
+  "training": {
+    "classifier": "logistic_regression",
+    "documents": 8624,
+    "pairs": 4312,
+    "features": 77,
+    "best_params": {
+      "clf__C": 1.0,
+      "clf__l1_ratio": 0.0,
+      "clf__solver": "saga"
+    },
+    "train_cv_score": 0.9178972517258227,
+    "cv_folds": 5
+  },
+  "seed": 42,
+  "prior_test": {
+    "detection_rate": 0.9138090824837812,
+    "false_positive_rate": 0.07692307692307693,
+    "f1_weighted": 0.9184412514516206,
+    "f1_machine": 0.9180633147113594,
+    "errors": 176,
+    "documents": 2158,
+    "confusion_matrix": [
+      [
+        996,
+        83
+      ],
+      [
+        93,
+        986
+      ]
+    ]
+  },
+  "generators": {
+    "anthropic/claude-sonnet-4-5-20250929": {
+      "texts": 20,
+      "flagged": 17,
+      "detection_rate": 0.85,
+      "wilson_95": [
+        0.6395811352592431,
+        0.9476312541037835
+      ]
+    },
+    "ollama/llama3.1:8b (rodada2)": {
+      "texts": 20,
+      "flagged": 5,
+      "detection_rate": 0.25,
+      "wilson_95": [
+        0.11186170140766571,
+        0.468700877618744
+      ]
+    },
+    "ollama/qwen3:32b": {
+      "texts": 20,
+      "flagged": 18,
+      "detection_rate": 0.9,
+      "wilson_95": [
+        0.6989663547715128,
+        0.9721335187862319
+      ]
+    },
+    "openai/gpt-4.1-mini-2025-04-14": {
+      "texts": 20,
+      "flagged": 20,
+      "detection_rate": 1.0,
+      "wilson_95": [
+        0.8388748419471808,
+        1.0
+      ]
+    }
+  },
+  "across_seeds": null,
+  "feature_importance": [
+    [
+      "syll__media_silabas_por_palavra",
+      2.2268390996588567
+    ],
+    [
+      "sage__fontes_anonimas",
+      1.2090365901577391
+    ],
+    [
+      "syll__media_silabas_por_sentenca",
+      1.0240662457435432
+    ],
+    [
+      "sage__que_promete",
+      0.939657198125575
+    ],
+    [
+      "sage__destacando_que",
+      0.9249972246906237
+    ],
+    [
+      "psr__rules_per_sentence",
+      0.9201316938026947
+    ],
+    [
+      "sage__apesar_das",
+      0.9121614667298024
+    ],
+    [
+      "sage__revelacao_bombastica",
+      0.8759520804824442
+    ],
+    [
+      "pos__ADJ",
+      0.8351254544566761
+    ],
+    [
+      "pos__NOUN",
+      0.8344576174856918
+    ],
+    [
+      "sage__diz_que",
+      0.7949838150042917
+    ],
+    [
+      "sage__video_viral",
+      0.7940820896444996
+    ],
+    [
+      "sage__fontes_internas",
+      0.7791557468378839
+    ],
+    [
+      "sage__com_muitos",
+      0.7728402857729355
+    ],
+    [
+      "sage__debates_acalorados",
+      0.7328846807533079
+    ],
+    [
+      "sage__tem_gerado",
+      0.708405346257169
+    ],
+    [
+      "sage__uma_conspiracao",
+      0.706163108107073
+    ],
+    [
+      "sage__fontes_nao",
+      0.6908776172618433
+    ],
+    [
+      "sage__reviravolta_surpreendente",
+      0.687423788197668
+    ],
+    [
+      "sage__fontes_exclusivas",
+      0.6688659423990849
+    ]
+  ],
+  "coverage": {
+    "anthropic/claude-sonnet-4-5-20250929": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "ollama/llama3.1:8b (rodada2)": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "ollama/qwen3:32b": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "openai/gpt-4.1-mini-2025-04-14": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    }
+  },
+  "built_at": "2026-12-16T11:50:08-03:00"
+}

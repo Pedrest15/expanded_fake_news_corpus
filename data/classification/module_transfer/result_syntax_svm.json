@@ -1,0 +1,196 @@
+{
+  "module": "syntax",
+  "classifier": "svm",
+  "signature": "e9a3e9ba2c72d203",
+  "features": [
+    "syll__media_silabas_por_sentenca",
+    "syll__media_silabas_por_palavra",
+    "pos__ADJ",
+    "pos__ADP",
+    "pos__ADV",
+    "pos__AUX",
+    "pos__CCONJ",
+    "pos__DET",
+    "pos__INTJ",
+    "pos__NOUN",
+    "pos__NUM",
+    "pos__PART",
+    "pos__PRON",
+    "pos__PROPN",
+    "pos__PUNCT",
+    "pos__SCONJ",
+    "pos__SYM",
+    "pos__VERB",
+    "pos__X",
+    "psr__rules_per_sentence",
+    "sage__voce_quiser",
+    "sage__com_gente",
+    "sage__org_entre",
+    "sage__quiser_sugerir",
+    "sage__gente_pelo",
+    "sage__site_facebook",
+    "sage__ao_boatos",
+    "sage__ps_esse",
+    "sage__fontes_anonimas",
+    "sage__reviravolta_surpreendente",
+    "sage__fontes_internas",
+    "sage__fontes_nao",
+    "sage__revelacao_bombastica",
+    "sage__esse_artigo",
+    "sage__telefone_61",
+    "sage__debates_acalorados",
+    "sage__fontes_exclusivas",
+    "sage__artigo_uma",
+    "sage__tema_ao",
+    "sage__video_viral",
+    "sage__sugerir_um",
+    "sage__que_promete",
+    "sage__destacando_que",
+    "sage__apesar_das",
+    "sage__novas_evidencias",
+    "sage__com_muitos",
+    "sage__uma_conspiracao",
+    "sage__tem_gerado",
+    "sage__uma_sugestao",
+    "sage__um_tema",
+    "sage__expectativa_que",
+    "sage__ou_seja",
+    "sage__revelam_que",
+    "sage__novas_revelacoes",
+    "sage__nao_oficiais",
+    "sage__boatos_org",
+    "sage__leia_tambem",
+    "sage__diz_que",
+    "sage__documentos_secretos",
+    "sage__agora_enfrenta",
+    "sage__uma_reviravolta",
+    "sage__entrevista_bombastica",
+    "sage__especialistas_afirmam",
+    "sage__no_telefone",
+    "sage__segundo_fontes",
+    "sage__sugestao_de",
+    "sage__bit_ly",
+    "sage__especialistas_alertam",
+    "sage__whatsapp_no",
+    "sage__entre_em",
+    "sage__um_escandalo",
+    "sage__tem_que",
+    "sage__fique_atento",
+    "sage__se_voce",
+    "sage__alegacoes_de",
+    "sage__em_contato",
+    "sage__pelo_site"
+  ],
+  "n_features": 77,
+  "training": {
+    "classifier": "svm",
+    "documents": 8624,
+    "pairs": 4312,
+    "features": 77,
+    "best_params": {
+      "clf__C": 10.0,
+      "clf__gamma": "auto",
+      "clf__kernel": "rbf"
+    },
+    "train_cv_score": 0.948165483167756,
+    "cv_folds": 5
+  },
+  "seed": 42,
+  "prior_test": {
+    "detection_rate": 0.9555143651529193,
+    "false_positive_rate": 0.05375347544022243,
+    "f1_weighted": 0.950879390078817,
+    "f1_machine": 0.9511070110701108,
+    "errors": 106,
+    "documents": 2158,
+    "confusion_matrix": [
+      [
+        1021,
+        58
+      ],
+      [
+        48,
+        1031
+      ]
+    ]
+  },
+  "generators": {
+    "anthropic/claude-sonnet-4-5-20250929": {
+      "texts": 20,
+      "flagged": 18,
+      "detection_rate": 0.9,
+      "wilson_95": [
+        0.6989663547715128,
+        0.9721335187862319
+      ]
+    },
+    "ollama/llama3.1:8b (rodada2)": {
+      "texts": 20,
+      "flagged": 5,
+      "detection_rate": 0.25,
+      "wilson_95": [
+        0.11186170140766571,
+        0.468700877618744
+      ]
+    },
+    "ollama/qwen3:32b": {
+      "texts": 20,
+      "flagged": 18,
+      "detection_rate": 0.9,
+      "wilson_95": [
+        0.6989663547715128,
+        0.9721335187862319
+      ]
+    },
+    "openai/gpt-4.1-mini-2025-04-14": {
+      "texts": 20,
+      "flagged": 19,
+      "detection_rate": 0.95,
+      "wilson_95": [
+        0.763868806553258,
+        0.9911185511992047
+      ]
+    }
+  },
+  "across_seeds": null,
+  "feature_importance": null,
+  "coverage": {
+    "anthropic/claude-sonnet-4-5-20250929": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "ollama/llama3.1:8b (rodada2)": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "ollama/qwen3:32b": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "openai/gpt-4.1-mini-2025-04-14": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    }
+  },
+  "built_at": "2026-12-16T11:36:40-03:00"
+}

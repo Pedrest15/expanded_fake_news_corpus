@@ -1,0 +1,205 @@
+{
+  "module": "pos_tagger",
+  "classifier": "logistic_regression",
+  "signature": "42b0d0b44898fa19",
+  "features": [
+    "pos__ADJ",
+    "pos__ADP",
+    "pos__ADV",
+    "pos__AUX",
+    "pos__CCONJ",
+    "pos__DET",
+    "pos__INTJ",
+    "pos__NOUN",
+    "pos__NUM",
+    "pos__PART",
+    "pos__PRON",
+    "pos__PROPN",
+    "pos__PUNCT",
+    "pos__SCONJ",
+    "pos__SYM",
+    "pos__VERB",
+    "pos__X"
+  ],
+  "n_features": 17,
+  "training": {
+    "classifier": "logistic_regression",
+    "documents": 8624,
+    "pairs": 4312,
+    "features": 17,
+    "best_params": {
+      "clf__C": 0.01,
+      "clf__l1_ratio": 0.0,
+      "clf__solver": "saga"
+    },
+    "train_cv_score": 0.815206843452648,
+    "cv_folds": 5
+  },
+  "seed": 42,
+  "prior_test": {
+    "detection_rate": 0.8498609823911029,
+    "false_positive_rate": 0.22520852641334568,
+    "f1_weighted": 0.8120614492980501,
+    "f1_machine": 0.8191156766413578,
+    "errors": 405,
+    "documents": 2158,
+    "confusion_matrix": [
+      [
+        836,
+        243
+      ],
+      [
+        162,
+        917
+      ]
+    ]
+  },
+  "generators": {
+    "anthropic/claude-sonnet-4-5-20250929": {
+      "texts": 20,
+      "flagged": 14,
+      "detection_rate": 0.7,
+      "wilson_95": [
+        0.4810271816464766,
+        0.8545227551323957
+      ]
+    },
+    "ollama/llama3.1:8b (rodada2)": {
+      "texts": 20,
+      "flagged": 5,
+      "detection_rate": 0.25,
+      "wilson_95": [
+        0.11186170140766571,
+        0.468700877618744
+      ]
+    },
+    "ollama/qwen3:32b": {
+      "texts": 20,
+      "flagged": 11,
+      "detection_rate": 0.55,
+      "wilson_95": [
+        0.3420853424503424,
+        0.7418021417443758
+      ]
+    },
+    "openai/gpt-4.1-mini-2025-04-14": {
+      "texts": 20,
+      "flagged": 20,
+      "detection_rate": 1.0,
+      "wilson_95": [
+        0.8388748419471808,
+        1.0
+      ]
+    }
+  },
+  "across_seeds": null,
+  "feature_importance": [
+    [
+      "pos__ADJ",
+      1.3629944090639474
+    ],
+    [
+      "pos__PRON",
+      0.6744280249792115
+    ],
+    [
+      "pos__NUM",
+      0.5276588365668503
+    ],
+    [
+      "pos__X",
+      0.4859552167907909
+    ],
+    [
+      "pos__INTJ",
+      0.3830460788600594
+    ],
+    [
+      "pos__AUX",
+      0.3003561610919201
+    ],
+    [
+      "pos__NOUN",
+      0.2702614566168103
+    ],
+    [
+      "pos__SYM",
+      0.20000129108068593
+    ],
+    [
+      "pos__PROPN",
+      0.19610526837816786
+    ],
+    [
+      "pos__VERB",
+      0.06853391231298421
+    ],
+    [
+      "pos__CCONJ",
+      0.04188060738267193
+    ],
+    [
+      "pos__DET",
+      0.03717156850624716
+    ],
+    [
+      "pos__ADP",
+      0.028139286558565017
+    ],
+    [
+      "pos__ADV",
+      0.020241434156804523
+    ],
+    [
+      "pos__PUNCT",
+      0.014605995174239297
+    ],
+    [
+      "pos__SCONJ",
+      0.01022030436848842
+    ],
+    [
+      "pos__PART",
+      0.0
+    ]
+  ],
+  "coverage": {
+    "anthropic/claude-sonnet-4-5-20250929": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "ollama/llama3.1:8b (rodada2)": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "ollama/qwen3:32b": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "openai/gpt-4.1-mini-2025-04-14": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    }
+  },
+  "built_at": "2026-12-16T07:07:02-03:00"
+}

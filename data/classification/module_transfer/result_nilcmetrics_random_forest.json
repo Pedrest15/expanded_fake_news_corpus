@@ -1,0 +1,389 @@
+{
+  "module": "nilcmetrics",
+  "classifier": "random_forest",
+  "signature": "0a5c82b38746cf13",
+  "features": [
+    "nilc__adjective_ratio",
+    "nilc__adverbs",
+    "nilc__content_words",
+    "nilc__flesch",
+    "nilc__function_words",
+    "nilc__sentences_per_paragraph",
+    "nilc__syllables_per_content_word",
+    "nilc__words_per_sentence",
+    "nilc__noun_ratio",
+    "nilc__pronoun_ratio",
+    "nilc__verbs",
+    "nilc__and_ratio",
+    "nilc__if_ratio",
+    "nilc__or_ratio",
+    "nilc__negation_ratio",
+    "nilc__cw_freq",
+    "nilc__cw_freq_brwac",
+    "nilc__cw_freq_bra",
+    "nilc__min_cw_freq",
+    "nilc__min_cw_freq_brwac",
+    "nilc__min_freq_brwac",
+    "nilc__min_cw_freq_bra",
+    "nilc__min_freq_bra",
+    "nilc__freq_brwac",
+    "nilc__freq_bra",
+    "nilc__hypernyms_verbs",
+    "nilc__personal_pronouns",
+    "nilc__conn_ratio",
+    "nilc__add_neg_conn_ratio",
+    "nilc__add_pos_conn_ratio",
+    "nilc__cau_neg_conn_ratio",
+    "nilc__cau_pos_conn_ratio",
+    "nilc__log_neg_conn_ratio",
+    "nilc__log_pos_conn_ratio",
+    "nilc__tmp_neg_conn_ratio",
+    "nilc__tmp_pos_conn_ratio",
+    "nilc__adjectives_ambiguity",
+    "nilc__adverbs_ambiguity",
+    "nilc__nouns_ambiguity",
+    "nilc__verbs_ambiguity",
+    "nilc__yngve",
+    "nilc__frazier",
+    "nilc__dep_distance",
+    "nilc__cross_entropy",
+    "nilc__content_density",
+    "nilc__words_before_main_verb",
+    "nilc__adjacent_refs",
+    "nilc__anaphoric_refs",
+    "nilc__adj_arg_ovl",
+    "nilc__arg_ovl",
+    "nilc__adj_stem_ovl",
+    "nilc__stem_ovl",
+    "nilc__adj_cw_ovl",
+    "nilc__lsa_adj_mean",
+    "nilc__lsa_all_mean",
+    "nilc__lsa_paragraph_mean",
+    "nilc__lsa_givenness_mean",
+    "nilc__lsa_span_mean",
+    "nilc__apposition_per_clause",
+    "nilc__clauses_per_sentence",
+    "nilc__prepositions_per_clause",
+    "nilc__adjunct_per_clause",
+    "nilc__prepositions_per_sentence",
+    "nilc__aux_plus_PCP_per_sentence",
+    "nilc__coordinate_conjunctions_per_clauses",
+    "nilc__ratio_coordinate_conjunctions",
+    "nilc__first_person_possessive_pronouns",
+    "nilc__first_person_pronouns",
+    "nilc__gerund_verbs",
+    "nilc__infinitive_verbs",
+    "nilc__inflected_verbs",
+    "nilc__non-inflected_verbs",
+    "nilc__participle_verbs",
+    "nilc__passive_ratio",
+    "nilc__second_person_possessive_pronouns",
+    "nilc__second_person_pronouns",
+    "nilc__simple_word_ratio",
+    "nilc__ratio_subordinate_conjunctions",
+    "nilc__third_person_possessive_pronouns",
+    "nilc__third_person_pronouns",
+    "nilc__negative_words",
+    "nilc__positive_words",
+    "nilc__concretude_mean",
+    "nilc__concretude_std",
+    "nilc__concretude_1_25_ratio",
+    "nilc__concretude_25_4_ratio",
+    "nilc__concretude_4_55_ratio",
+    "nilc__concretude_55_7_ratio",
+    "nilc__content_words_ambiguity",
+    "nilc__dalechall_adapted",
+    "nilc__easy_conjunctions_ratio",
+    "nilc__familiaridade_mean",
+    "nilc__familiaridade_std",
+    "nilc__familiaridade_1_25_ratio",
+    "nilc__familiaridade_25_4_ratio",
+    "nilc__familiaridade_4_55_ratio",
+    "nilc__familiaridade_55_7_ratio",
+    "nilc__gunning_fox",
+    "nilc__hard_conjunctions_ratio",
+    "nilc__idade_aquisicao_mean",
+    "nilc__idade_aquisicao_std",
+    "nilc__idade_aquisicao_1_25_ratio",
+    "nilc__idade_aquisicao_25_4_ratio",
+    "nilc__idade_aquisicao_4_55_ratio",
+    "nilc__idade_aquisicao_55_7_ratio",
+    "nilc__imageabilidade_mean",
+    "nilc__imageabilidade_std",
+    "nilc__imageabilidade_1_25_ratio",
+    "nilc__imageabilidade_25_4_ratio",
+    "nilc__imageabilidade_4_55_ratio",
+    "nilc__imageabilidade_55_7_ratio",
+    "nilc__medium_long_sentence_ratio",
+    "nilc__mean_noun_phrase",
+    "nilc__medium_short_sentence_ratio",
+    "nilc__named_entity_ratio_sentence",
+    "nilc__named_entity_ratio_text",
+    "nilc__postponed_subject_ratio",
+    "nilc__dialog_pronoun_ratio",
+    "nilc__punctuation_ratio",
+    "nilc__abstract_nouns_ratio",
+    "nilc__adverbs_before_main_verb_ratio",
+    "nilc__subjunctive_future_ratio",
+    "nilc__indefinite_pronoun_ratio",
+    "nilc__indicative_condition_ratio",
+    "nilc__indicative_future_ratio",
+    "nilc__indicative_imperfect_ratio",
+    "nilc__indicative_pluperfect_ratio",
+    "nilc__indicative_present_ratio",
+    "nilc__indicative_preterite_perfect_ratio",
+    "nilc__oblique_pronouns_ratio",
+    "nilc__relative_pronouns_ratio",
+    "nilc__subjunctive_imperfect_ratio",
+    "nilc__subjunctive_present_ratio",
+    "nilc__temporal_adjunct_ratio",
+    "nilc__demonstrative_pronoun_ratio",
+    "nilc__coreference_pronoun_ratio",
+    "nilc__non_svo_ratio",
+    "nilc__short_sentence_ratio",
+    "nilc__long_sentence_ratio",
+    "nilc__ratio_function_to_content_words"
+  ],
+  "n_features": 140,
+  "training": {
+    "classifier": "random_forest",
+    "documents": 8624,
+    "pairs": 4312,
+    "features": 140,
+    "best_params": {
+      "clf__max_depth": 20,
+      "clf__min_samples_leaf": 1,
+      "clf__min_samples_split": 2,
+      "clf__n_estimators": 200
+    },
+    "train_cv_score": 0.9957094484819404,
+    "cv_folds": 5
+  },
+  "seed": 42,
+  "prior_test": {
+    "detection_rate": 0.9870250231696015,
+    "false_positive_rate": 0.0009267840593141798,
+    "f1_weighted": 0.9930488673003643,
+    "f1_machine": 0.993006993006993,
+    "errors": 15,
+    "documents": 2158,
+    "confusion_matrix": [
+      [
+        1078,
+        1
+      ],
+      [
+        14,
+        1065
+      ]
+    ]
+  },
+  "generators": {
+    "anthropic/claude-sonnet-4-5-20250929": {
+      "texts": 20,
+      "flagged": 19,
+      "detection_rate": 0.95,
+      "wilson_95": [
+        0.763868806553258,
+        0.9911185511992047
+      ]
+    },
+    "ollama/llama3.1:8b (rodada2)": {
+      "texts": 20,
+      "flagged": 18,
+      "detection_rate": 0.9,
+      "wilson_95": [
+        0.6989663547715128,
+        0.9721335187862319
+      ]
+    },
+    "ollama/qwen3:32b": {
+      "texts": 20,
+      "flagged": 20,
+      "detection_rate": 1.0,
+      "wilson_95": [
+        0.8388748419471808,
+        1.0
+      ]
+    },
+    "openai/gpt-4.1-mini-2025-04-14": {
+      "texts": 20,
+      "flagged": 20,
+      "detection_rate": 1.0,
+      "wilson_95": [
+        0.8388748419471808,
+        1.0
+      ]
+    }
+  },
+  "across_seeds": {
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "prior_test": {
+      "detection_rate": {
+        "mean": 0.9862835959221501,
+        "std": 0.001208378573716919
+      },
+      "false_positive_rate": {
+        "mean": 0.0009267840593141799,
+        "std": 1.21217487951527e-19
+      },
+      "f1_weighted": {
+        "mean": 0.9926781004572632,
+        "std": 0.0006042785999343167
+      },
+      "f1_machine": {
+        "mean": 0.9926309862218554,
+        "std": 0.0006129422458345493
+      },
+      "errors": {
+        "mean": 15.8,
+        "std": 1.30384048104053
+      }
+    },
+    "generators": {
+      "anthropic/claude-sonnet-4-5-20250929": {
+        "mean": 0.95,
+        "std": 0.0
+      },
+      "ollama/llama3.1:8b (rodada2)": {
+        "mean": 0.9,
+        "std": 0.03535533905932737
+      },
+      "ollama/qwen3:32b": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "openai/gpt-4.1-mini-2025-04-14": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    }
+  },
+  "feature_importance": [
+    [
+      "nilc__sentences_per_paragraph",
+      0.13239680853193955
+    ],
+    [
+      "nilc__flesch",
+      0.0904121199613472
+    ],
+    [
+      "nilc__lsa_paragraph_mean",
+      0.07066053325341615
+    ],
+    [
+      "nilc__named_entity_ratio_text",
+      0.06021088503219176
+    ],
+    [
+      "nilc__syllables_per_content_word",
+      0.05397460800541259
+    ],
+    [
+      "nilc__named_entity_ratio_sentence",
+      0.05132053122785329
+    ],
+    [
+      "nilc__idade_aquisicao_mean",
+      0.031140287780908032
+    ],
+    [
+      "nilc__gerund_verbs",
+      0.0299069839187474
+    ],
+    [
+      "nilc__lsa_span_mean",
+      0.02970790723020388
+    ],
+    [
+      "nilc__idade_aquisicao_1_25_ratio",
+      0.026127779964293104
+    ],
+    [
+      "nilc__lsa_givenness_mean",
+      0.024091942388302586
+    ],
+    [
+      "nilc__imageabilidade_4_55_ratio",
+      0.020432267435480336
+    ],
+    [
+      "nilc__idade_aquisicao_55_7_ratio",
+      0.01968746863420955
+    ],
+    [
+      "nilc__long_sentence_ratio",
+      0.01647287185063946
+    ],
+    [
+      "nilc__lsa_all_mean",
+      0.01585868076404663
+    ],
+    [
+      "nilc__short_sentence_ratio",
+      0.015701010382350833
+    ],
+    [
+      "nilc__adjective_ratio",
+      0.014091156250617272
+    ],
+    [
+      "nilc__imageabilidade_25_4_ratio",
+      0.012944786977660076
+    ],
+    [
+      "nilc__non-inflected_verbs",
+      0.01290537467233383
+    ],
+    [
+      "nilc__stem_ovl",
+      0.012457433801144963
+    ]
+  ],
+  "coverage": {
+    "anthropic/claude-sonnet-4-5-20250929": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "ollama/llama3.1:8b (rodada2)": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "ollama/qwen3:32b": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "openai/gpt-4.1-mini-2025-04-14": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    }
+  },
+  "built_at": "2026-12-16T01:45:18-03:00"
+}

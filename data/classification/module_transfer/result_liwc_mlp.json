@@ -1,0 +1,230 @@
+{
+  "module": "liwc",
+  "classifier": "mlp",
+  "signature": "433cb987c88a56a3",
+  "features": [
+    "liwc__i (I)",
+    "liwc__we (We)",
+    "liwc__you (You)",
+    "liwc__shehe (SheHe)",
+    "liwc__they (They)",
+    "liwc__ipron (Impersonal Pronouns)",
+    "liwc__article (Articles)",
+    "liwc__prep (Prepositions)",
+    "liwc__auxverb (Auxiliary Verbs)",
+    "liwc__adverb (Adverbs)",
+    "liwc__conj (Conjunctions)",
+    "liwc__negate (Negations)",
+    "liwc__verb (Verbs)",
+    "liwc__adj (Adjectives)",
+    "liwc__compare (Comparisons)",
+    "liwc__interrog (Interrogatives)",
+    "liwc__number (Numbers)",
+    "liwc__quant (Quantifiers)",
+    "liwc__posemo (Positive Emotions)",
+    "liwc__anx (Anx)",
+    "liwc__anger (Anger)",
+    "liwc__sad (Sad)",
+    "liwc__family (Family)",
+    "liwc__friend (Friends)",
+    "liwc__female (Female)",
+    "liwc__male (Male)",
+    "liwc__insight (Insight)",
+    "liwc__cause (Causal)",
+    "liwc__discrep (Discrepancies)",
+    "liwc__tentat (Tentative)",
+    "liwc__certain (Certainty)",
+    "liwc__differ (Differentiation)",
+    "liwc__see (See)",
+    "liwc__hear (Hear)",
+    "liwc__feel (Feel)",
+    "liwc__body (Body)",
+    "liwc__health (Health)",
+    "liwc__sexual (Sexual)",
+    "liwc__ingest (Ingest)",
+    "liwc__affiliation (Affiliation)",
+    "liwc__achieve (Achievement)",
+    "liwc__power (Power)",
+    "liwc__reward (Reward)",
+    "liwc__risk (Risk)",
+    "liwc__focuspast (Past Focus)",
+    "liwc__focuspresent (Present Focus)",
+    "liwc__focusfuture (Future Focus)",
+    "liwc__motion (Motion)",
+    "liwc__space (Space)",
+    "liwc__time (Time)",
+    "liwc__work (Work)",
+    "liwc__leisure (Leisure)",
+    "liwc__home (Home)",
+    "liwc__money (Money)",
+    "liwc__relig (Religion)",
+    "liwc__death (Death)",
+    "liwc__swear (Swear)",
+    "liwc__netspeak (Netspeak)",
+    "liwc__assent (Assent)",
+    "liwc__nonflu (Nonfluencies)",
+    "liwc__filler (Filler Words)"
+  ],
+  "n_features": 61,
+  "training": {
+    "classifier": "mlp",
+    "documents": 8624,
+    "pairs": 4312,
+    "features": 61,
+    "best_params": {
+      "clf__activation": "relu",
+      "clf__alpha": 0.0001,
+      "clf__hidden_layer_sizes": [
+        256
+      ]
+    },
+    "train_cv_score": 0.9343624012287751,
+    "cv_folds": 5
+  },
+  "seed": 42,
+  "prior_test": {
+    "detection_rate": 0.9267840593141798,
+    "false_positive_rate": 0.06672845227062095,
+    "f1_weighted": 0.9300270672752241,
+    "f1_machine": 0.9298000929800093,
+    "errors": 151,
+    "documents": 2158,
+    "confusion_matrix": [
+      [
+        1007,
+        72
+      ],
+      [
+        79,
+        1000
+      ]
+    ]
+  },
+  "generators": {
+    "anthropic/claude-sonnet-4-5-20250929": {
+      "texts": 20,
+      "flagged": 19,
+      "detection_rate": 0.95,
+      "wilson_95": [
+        0.763868806553258,
+        0.9911185511992047
+      ]
+    },
+    "ollama/llama3.1:8b (rodada2)": {
+      "texts": 20,
+      "flagged": 8,
+      "detection_rate": 0.4,
+      "wilson_95": [
+        0.21880653237281705,
+        0.6134184992377467
+      ]
+    },
+    "ollama/qwen3:32b": {
+      "texts": 20,
+      "flagged": 18,
+      "detection_rate": 0.9,
+      "wilson_95": [
+        0.6989663547715128,
+        0.9721335187862319
+      ]
+    },
+    "openai/gpt-4.1-mini-2025-04-14": {
+      "texts": 20,
+      "flagged": 20,
+      "detection_rate": 1.0,
+      "wilson_95": [
+        0.8388748419471808,
+        1.0
+      ]
+    }
+  },
+  "across_seeds": {
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "prior_test": {
+      "detection_rate": {
+        "mean": 0.9314179796107507,
+        "std": 0.003707136237256707
+      },
+      "false_positive_rate": {
+        "mean": 0.06709916589434661,
+        "std": 0.002030482140890331
+      },
+      "f1_weighted": {
+        "mean": 0.9321591295950477,
+        "std": 0.002138787652417123
+      },
+      "f1_machine": {
+        "mean": 0.9321069062239875,
+        "std": 0.002220672638660694
+      },
+      "errors": {
+        "mean": 146.4,
+        "std": 4.61519230368573
+      }
+    },
+    "generators": {
+      "anthropic/claude-sonnet-4-5-20250929": {
+        "mean": 0.9099999999999999,
+        "std": 0.04183300132670376
+      },
+      "ollama/llama3.1:8b (rodada2)": {
+        "mean": 0.44000000000000006,
+        "std": 0.04183300132670377
+      },
+      "ollama/qwen3:32b": {
+        "mean": 0.9199999999999999,
+        "std": 0.02738612787525827
+      },
+      "openai/gpt-4.1-mini-2025-04-14": {
+        "mean": 0.99,
+        "std": 0.022360679774997918
+      }
+    }
+  },
+  "feature_importance": null,
+  "coverage": {
+    "anthropic/claude-sonnet-4-5-20250929": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "ollama/llama3.1:8b (rodada2)": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "ollama/qwen3:32b": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    },
+    "openai/gpt-4.1-mini-2025-04-14": {
+      "nilcmetrics": 1.0,
+      "liwc": 1.0,
+      "syllables": 1.0,
+      "pos_tagger": 1.0,
+      "enhanced_ud": 1.0,
+      "parser_stats": 1.0,
+      "sage_terms": 1.0
+    }
+  },
+  "built_at": "2026-12-16T03:41:08-03:00"
+}
