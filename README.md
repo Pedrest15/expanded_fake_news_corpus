@@ -468,6 +468,43 @@ test metrics (accuracy, weighted F1/precision/recall, confusion matrix on the
 2,158 human/Sabiá-3 test documents), so the detector can be checked against the
 original before the generators are read.
 
+##### Module by module, and ten-feature sets
+
+`module_transfer` trains the six classifiers on each feature module alone and reads
+the same detector on the prior test set (1,079 human + 1,079 Sabiá-3) and on the four
+generators. It uses its own training table, built by `prior_module_features`, which
+fixes what the prior per-module run got wrong:
+
+| Issue in the prior run | Here |
+|---|---|
+| The 500 dependency rules and the SAGE bigrams were chosen on the whole corpus, test included | Chosen on the training uids only |
+| SAGE bigrams were accent-stripped but counted in accented text; 15 of 60 never matched | Counted with the normalisation and tokenisation of the SAGE fit |
+| No UPOS for 472 human FakeTrueBR texts, so those modules had a smaller test set | UPOS from the Portparser CoNLL-U, the chain the generators use |
+| `parser_stats` came out empty | One feature, rules per sentence |
+| One seed | Random Forest, XGBoost and MLP are refitted on five seeds (mean and standard deviation) |
+
+Modules: `nilcmetrics`, `liwc`, `enhanced_ud`, `syllables`, `pos_tagger`,
+`parser_stats`, `sage_terms` and `syntax` (syllables + UPOS + parser + SAGE, without
+the dependency rules). The ten-feature sets come in two versions: `*_top10_fixed`, the
+prior hand-written lists, chosen with whole-corpus statistics; and `*_top10_train`, the
+five largest Cliff's δ on each side among the complete module's features, computed on
+the training part.
+
+```bash
+# 1. Training table (about 5 minutes, needs the prior repository; no GPU)
+uv run python -m expanded_fake_news_corpus.classification.prior_module_features
+
+# 2. Check inputs, coverage and plan; trains nothing
+uv run python -m expanded_fake_news_corpus.classification.module_transfer --check
+
+# 3. Run everything; rerunning skips what is already saved
+uv run python -m expanded_fake_news_corpus.classification.module_transfer
+```
+
+Results go to `data/classification/module_transfer/`: one `result_*.json` and one
+`predictions_*.csv` per module and classifier, and `summary.csv` with all of them.
+Step 3 only needs the table and its manifest, not the prior repository.
+
 ##### BERT fine-tuning
 
 `finetune_transfer` is the prior work's `bert_finetuning.py` with the same test

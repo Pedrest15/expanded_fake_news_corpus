@@ -80,6 +80,7 @@ from expanded_fake_news_corpus.analysis.documents import (
     load_machine_documents,
 )
 from expanded_fake_news_corpus.analysis.grammar_rules import sentence_rules
+from expanded_fake_news_corpus.analysis.sage import normalize_for_sage
 from expanded_fake_news_corpus.classification.classifiers import (
     RANDOM_STATE,
     ClassifierSpec,
@@ -290,20 +291,52 @@ def rule_features(
     return frame.reindex(columns=[*rule_columns, *stats_columns])
 
 
-def sage_features(documents: Sequence[Document], columns: list[str]) -> pd.DataFrame:
+def sage_features(
+    documents: Sequence[Document], columns: list[str], *, normalized: bool = False
+) -> pd.DataFrame:
     """Contagem, em cada texto, dos bigramas distintivos do contraste anterior.
 
     Os nomes ``sage__<a>_<b>`` carregam o bigrama, e o sublinhado não pode ser
     parte de um token (a expressão de tokenização o exclui), então a separação é
     exata.
+
+    Args:
+        documents: Textos a contar
+        columns: Colunas ``sage__<a>_<b>``, na ordem do treino
+        normalized: Conta como o SAGE ajusta, sem acentos e com a tokenização do
+            scikit-learn. O padrão é a contagem de ``load_sage_terms``, que
+            mantém os acentos e tem de casar com ``prior_features.csv``
+
+    Returns:
+        Contagens por ``uid``
     """
     bigrams = [tuple(c.removeprefix("sage__").split("_")) for c in columns]
+    if normalized:
+        return _normalized_bigram_counts(documents, columns, bigrams)
     rows: dict[str, list[int]] = {}
     for document in documents:
         tokens = _TOKEN_RE.findall(document.text.lower())
         pairs = Counter(zip(tokens, tokens[1:], strict=False))
         rows[document.uid] = [pairs.get(bigram, 0) for bigram in bigrams]
     return pd.DataFrame.from_dict(rows, orient="index", columns=columns)
+
+
+def _normalized_bigram_counts(
+    documents: Sequence[Document],
+    columns: list[str],
+    bigrams: Sequence[tuple[str, ...]],
+) -> pd.DataFrame:
+    """Conta os bigramas com a normalização e a tokenização do ajuste do SAGE."""
+    from sklearn.feature_extraction.text import CountVectorizer
+
+    uids = [document.uid for document in documents]
+    if not columns or not documents:
+        return pd.DataFrame(0, index=uids, columns=columns)
+    vectorizer = CountVectorizer(
+        ngram_range=(2, 2), vocabulary=[" ".join(bigram) for bigram in bigrams]
+    )
+    counts = vectorizer.transform(normalize_for_sage(d.text) for d in documents)
+    return pd.DataFrame(counts.toarray(), index=uids, columns=columns)
 
 
 def build_generator_matrix(
@@ -315,6 +348,7 @@ def build_generator_matrix(
     nilc_csv: Path,
     analysis_dir: Path,
     parsed_dir: Path,
+    sage_normalized: bool = False,
 ) -> tuple[pd.DataFrame, dict[str, float]]:
     """Matriz de features de um gerador, com as colunas e a ordem do treino.
 
@@ -354,7 +388,9 @@ def build_generator_matrix(
         if "parser_stats" in groups:
             blocks["parser_stats"] = rules[groups["parser_stats"]]
     if "sage_terms" in groups:
-        blocks["sage_terms"] = sage_features(documents, groups["sage_terms"])
+        blocks["sage_terms"] = sage_features(
+            documents, groups["sage_terms"], normalized=sage_normalized
+        )
 
     uids = sorted({document.uid for document in documents})
     matrix = pd.concat(
@@ -377,6 +413,7 @@ def build_linguistic_sets(
     nilc_csv: Path,
     analysis_root: Path,
     parsed_root: Path,
+    sage_normalized: bool = False,
 ) -> tuple[dict[str, tuple[pd.DataFrame, int]], dict[str, dict[str, float]]]:
     """Vetores linguísticos do controle humano, da referência e dos geradores.
 
@@ -421,6 +458,7 @@ def build_linguistic_sets(
             nilc_csv=nilc_csv,
             analysis_dir=analysis_root / experiment / folder,
             parsed_dir=parsed_root / folder / experiment / "machine",
+            sage_normalized=sage_normalized,
         )
         sets[name] = (matrix, MACHINE_LABEL)
         coverage[name] = covered
